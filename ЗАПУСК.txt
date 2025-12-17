@@ -1,0 +1,30 @@
+Как запускать?
+
+# Обновление пакетов
+sudo apt update
+
+# Установка компилятора C++, CMake и инструментов сборки
+sudo apt install -y build-essential cmake
+
+# Установка библиотеки для работы с JSON
+sudo apt install -y nlohmann-json3-dev
+
+# Установка Graphviz для визуализации графов (опционально, но полезно)
+sudo apt install -y graphviz
+
+# Перейдите в папку проекта
+cd /путь/к/вашему/проекту
+
+# Создайте папку для сборки
+mkdir build
+cd build
+
+# Генерация Makefile с помощью CMake
+cmake ..
+
+# Компиляция проекта
+make
+
+
+./dag_scheduler ../data/semaphores.json
+Enter config file name (from data/ folder): semaphores.json

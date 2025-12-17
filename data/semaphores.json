@@ -1,0 +1,53 @@
+{
+  "max_concurrent_jobs": 2,
+  "jobs": [
+    {
+      "name": "heavy_task_1",
+      "dependencies": [],
+      "command": "echo 'Heavy computation 1 started' && sleep 1 && echo 'Heavy computation 1 done'",
+      "sync": "semaphore:cpu_limit:2"
+    },
+    {
+      "name": "heavy_task_2",
+      "dependencies": [],
+      "command": "echo 'Heavy computation 2 started' && sleep 1 && echo 'Heavy computation 2 done'",
+      "sync": "semaphore:cpu_limit:2"
+    },
+    {
+      "name": "heavy_task_3",
+      "dependencies": [],
+      "command": "echo 'Heavy computation 3 started' && sleep 1 && echo 'Heavy computation 3 done'",
+      "sync": "semaphore:cpu_limit:2"
+    },
+    {
+      "name": "heavy_task_4",
+      "dependencies": [],
+      "command": "echo 'Heavy computation 4 started' && sleep 1 && echo 'Heavy computation 4 done'",
+      "sync": "semaphore:cpu_limit:2"
+    },
+    {
+      "name": "heavy_task_5",
+      "dependencies": [],
+      "command": "echo 'Heavy computation 5 started' && sleep 1 && echo 'Heavy computation 5 done'",
+      "sync": "semaphore:cpu_limit:2"
+    },
+    {
+      "name": "intermediate_task_1",
+      "dependencies": ["heavy_task_1", "heavy_task_2", "heavy_task_3"],
+      "command": "echo 'Heavy tasks 1, 2, 3 completed. Running first intermediate processing...' && sleep 1",
+      "sync": "semaphore:cpu_limit:2"
+    },
+    {
+      "name": "intermediate_task_2",
+      "dependencies": ["heavy_task_4", "heavy_task_5"],
+      "command": "echo 'Heavy tasks 4, 5 completed. Running second intermediate processing...' && sleep 1",
+      "sync": "semaphore:cpu_limit:2"
+    },
+    {
+      "name": "finalize",
+      "dependencies": ["intermediate_task_1", "intermediate_task_2"],
+      "command": "echo 'Intermediate processing done. Finalizing...'",
+      "sync": ""
+    }
+  ]
+}
