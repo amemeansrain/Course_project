@@ -9,9 +9,7 @@ find_package(Threads REQUIRED)
 add_executable(dag_scheduler 
     main.cpp 
     src/json_parser.cpp 
-    src/dag_scheduler.cpp 
-    src/job.cpp
-    # src/semaphore.cpp  <-- УБРАТЬ
+    src/dag_scheduler.cpp
 )
 
 target_include_directories(dag_scheduler PRIVATE include)

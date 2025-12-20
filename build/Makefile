@@ -177,30 +177,6 @@ src/dag_scheduler.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/dag_scheduler.dir/build.make CMakeFiles/dag_scheduler.dir/src/dag_scheduler.cpp.s
 .PHONY : src/dag_scheduler.cpp.s
 
-src/job.o: src/job.cpp.o
-.PHONY : src/job.o
-
-# target to build an object file
-src/job.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/dag_scheduler.dir/build.make CMakeFiles/dag_scheduler.dir/src/job.cpp.o
-.PHONY : src/job.cpp.o
-
-src/job.i: src/job.cpp.i
-.PHONY : src/job.i
-
-# target to preprocess a source file
-src/job.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/dag_scheduler.dir/build.make CMakeFiles/dag_scheduler.dir/src/job.cpp.i
-.PHONY : src/job.cpp.i
-
-src/job.s: src/job.cpp.s
-.PHONY : src/job.s
-
-# target to generate assembly for a file
-src/job.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/dag_scheduler.dir/build.make CMakeFiles/dag_scheduler.dir/src/job.cpp.s
-.PHONY : src/job.cpp.s
-
 src/json_parser.o: src/json_parser.cpp.o
 .PHONY : src/json_parser.o
 
@@ -240,9 +216,6 @@ help:
 	@echo "... src/dag_scheduler.o"
 	@echo "... src/dag_scheduler.i"
 	@echo "... src/dag_scheduler.s"
-	@echo "... src/job.o"
-	@echo "... src/job.i"
-	@echo "... src/job.s"
 	@echo "... src/json_parser.o"
 	@echo "... src/json_parser.i"
 	@echo "... src/json_parser.s"

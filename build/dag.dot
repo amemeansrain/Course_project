@@ -5,9 +5,9 @@ digraph DAG {
     "heavy_task_1" [label="heavy_task_1\n[sem:2]", fillcolor=lightgreen];
     "heavy_task_2" [label="heavy_task_2\n[sem:2]", fillcolor=lightgreen];
     "heavy_task_3" [label="heavy_task_3\n[sem:2]", fillcolor=lightgreen];
-    "heavy_task_4" [label="heavy_task_4\n[sem:2]", fillcolor=lightgreen];
+    "heavy_task_4" [label="heavy_task_4\n[sem:2]", fillcolor=lightgray];
     "heavy_task_5" [label="heavy_task_5\n[sem:2]", fillcolor=lightgreen];
-    "intermediate_task_1" [label="intermediate_task_1\n[sem:2]", fillcolor=lightgreen];
+    "intermediate_task_1" [label="intermediate_task_1\n[sem:2]", fillcolor=lightgray];
     "intermediate_task_2" [label="intermediate_task_2\n[sem:2]", fillcolor=lightgray];
     "heavy_task_1" -> "intermediate_task_1";
     "heavy_task_2" -> "intermediate_task_1";

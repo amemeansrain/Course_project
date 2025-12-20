@@ -81,12 +81,12 @@ clean: CMakeFiles/dag_scheduler.dir/clean
 CMakeFiles/dag_scheduler.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/dag_scheduler.dir/build.make CMakeFiles/dag_scheduler.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/dag_scheduler.dir/build.make CMakeFiles/dag_scheduler.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/ame/Downloads/Telegram Desktop/Course_project/build/CMakeFiles" --progress-num=1,2,3,4,5 "Built target dag_scheduler"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/ame/Downloads/Telegram Desktop/Course_project/build/CMakeFiles" --progress-num=1,2,3,4 "Built target dag_scheduler"
 .PHONY : CMakeFiles/dag_scheduler.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/dag_scheduler.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/ame/Downloads/Telegram Desktop/Course_project/build/CMakeFiles" 5
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/ame/Downloads/Telegram Desktop/Course_project/build/CMakeFiles" 4
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/dag_scheduler.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start "/home/ame/Downloads/Telegram Desktop/Course_project/build/CMakeFiles" 0
 .PHONY : CMakeFiles/dag_scheduler.dir/rule

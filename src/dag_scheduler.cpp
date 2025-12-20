@@ -171,12 +171,6 @@ void DagScheduler::parse_sync(Job* job) {
             job->sync_name = rest;
             job->degree = 1;  // Значение по умолчанию
         }
-    } else if (job->sync_type == "mutex") {
-        job->sync_name = rest;  // Имя мьютекса
-        job->degree = 1;  // Фиксированная степень
-    } else if (job->sync_type == "barrier") {
-        job->sync_name = rest;  // Имя барьера
-        job->degree = 0;  // Нет степени
     } else {
         throw std::runtime_error("Unknown sync type for job " + job->name + ": " + job->sync_type);
     }
@@ -196,13 +190,6 @@ void DagScheduler::build_sync_primitives() {
             sync_name = "singleton_" + std::to_string(++singleton_id);
             job->sync_name = sync_name;
         }
-        
-        // Создание мьютексов
-        if (job->sync_type == "mutex") {
-            if (mutexes.find(sync_name) == mutexes.end()) {
-                mutexes[sync_name] = std::make_shared<std::mutex>();  // Общий мьютекс
-            }
-        } 
         // Создание семафоров
         else if (job->sync_type == "semaphore") {
             if (semaphores.find(sync_name) == semaphores.end()) {
@@ -212,7 +199,6 @@ void DagScheduler::build_sync_primitives() {
                 semaphores[sync_name] = std::make_shared<MySemaphore>(job->degree);
             }
         }
-        // Примечание: барьеры не реализованы в этой версии
     }
 }
 
@@ -231,9 +217,7 @@ void DagScheduler::execute_job(Job* job) {
     std::cout << "Starting job: " << job->name << std::endl;
 
     // Захватываем специфичные примитивы синхронизации
-    if (job->sync_type == "mutex") {
-        mutexes[job->sync_name]->lock();  // Эксклюзивный доступ
-    } else if (job->sync_type == "semaphore") {
+    if (job->sync_type == "semaphore") {
         std::cout << "DEBUG BEFORE ACQUIRE: " << job->name 
                 << " trying to get semaphore " << job->sync_name << std::endl;
         semaphores[job->sync_name]->acquire();  // Захват семафора
@@ -245,9 +229,7 @@ void DagScheduler::execute_job(Job* job) {
     int res = system(job->command.c_str());
 
     // Освобождаем специфичные примитивы синхронизации
-    if (job->sync_type == "mutex") {
-        mutexes[job->sync_name]->unlock();
-    } else if (job->sync_type == "semaphore") {
+    if (job->sync_type == "semaphore") {
         std::cout << "DEBUG: Job " << job->name << " releasing semaphore " 
                   << job->sync_name << std::endl;
         semaphores[job->sync_name]->release();
